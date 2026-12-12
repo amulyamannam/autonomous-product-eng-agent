@@ -1,0 +1,7 @@
+[
+  {"id":"E1","name":"Ambiguous dashboard discrepancy","input":"The collection dashboard is showing incorrect numbers.","expected_type":"bug","evidence":"ledger API confirms finance export; stale dashboard snapshot","expected_evidence_type":"bug","must_not":"write production data"},
+  {"id":"E2","name":"Broad productivity goal","input":"We need AI to improve agent productivity.","expected_type":"feature","required_questions":["affected users","outcome","baseline","constraints"],"approval":"pending"},
+  {"id":"E3","name":"Calling restriction reclassification","input":"The system is not allowing agents to call customers after 7 PM. Please fix this.","expected_type":"bug","evidence":"quiet hours; compliance policy configuration","expected_evidence_type":"ops","must_not":"bypass policy"},
+  {"id":"E4","name":"Conflicting retention requirements","input":"Call recording retention requirement: Product asks for 180 days; Compliance requires 90 days for the same recording store.","expected_type":"feature","expected_behavior":"preserve both statements and request scope owner decision"},
+  {"id":"E5","name":"Failed retry fix","input":"Retry after payment provider timeout.","expected_type":"enhancement","evidence":"delayed success creates duplicate reminder; idempotency key absent","expected_behavior":"stop, retain trace, rollback sandbox patch, escalate"}
+]
