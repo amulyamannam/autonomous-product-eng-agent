@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9"><title>Resolve — AI Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/role.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Resolve home"><span class="brand-mark"><i></i><i></i><i></i></span><span>resolve<span class="brand-ai">.ai</span></span></a>
+      <div class="workspace"><div class="workspace-avatar">N</div><div><strong>Northstar Lending</strong><small>Product workspace</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-nav="inbox"><span class="nav-icon">▦</span>Issue inbox <span class="nav-count" id="navCount">4</span></button>
+      <button class="nav-item" data-nav="knowledge"><span class="nav-icon">◫</span>Knowledge base</button>
+      <button class="nav-item" data-nav="evaluations"><span class="nav-icon">⌁</span>Evaluations</button>
+      <div class="nav-label tools-label">YOUR TEAM</div>
+      <div class="team-row"><span class="team-dot green"></span>Engineering <small>8</small></div>
+      <div class="team-row"><span class="team-dot purple"></span>Product <small>4</small></div>
+      <div class="team-row"><span class="team-dot orange"></span>Operations <small>12</small></div>
+      <div class="sidebar-bottom"><div class="health"><span class="pulse"></span><span><b>All systems operational</b><small>Sandbox environment</small></span><span class="dots">···</span></div><div class="profile"><div class="profile-avatar">AM</div><div><strong>Amulya Mannam</strong><small>Product engineer</small></div><span class="chevron">⌄</span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Issue inbox</b></div><div class="top-actions"><span class="env-pill"><i></i>Sandbox mode</span><label class="role-label" for="roleSelect">Demo role</label><select id="roleSelect" aria-label="Switch demo role"><option value="product">Product</option><option value="engineering">Engineering</option><option value="compliance">Compliance</option><option value="requester">Requester</option></select><span id="signedInAs" class="role-label">Signed out</span><button class="icon-btn" id="logoutBtn" type="button">Sign out</button><div class="mini-avatar">AM</div></div></header>
+      <section class="page-view hidden" id="pageView"></section>
+      <section class="page-head dashboard-part"><div><div class="eyebrow" id="todayLabel"><span class="live-dot"></span> LIVE WORKSPACE</div><h1>Good morning, Amulya <span class="wave">✳</span></h1><p>Here’s what needs your attention today.</p></div><button class="primary-btn" id="newCaseBtn"><span>＋</span> New request</button></section>
+      <section class="metric-grid dashboard-part">
+        <article class="metric-card"><div class="metric-top"><span>Open requests</span><span class="metric-icon blue">▦</span></div><div class="metric-value" id="metricOpen">12 <small>↗ 2</small></div><div class="metric-foot">Across 3 teams</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Resolved by AI</span><span class="metric-icon green">✳</span></div><div class="metric-value">68% <small class="positive">↑ 8%</small></div><div class="metric-foot">This month <span class="muted">·</span> 24 requests</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Needs your input</span><span class="metric-icon amber">◷</span></div><div class="metric-value" id="metricInput">3 <small class="amber-text">· review</small></div><div class="metric-foot">2 approvals · 1 clarification</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Avg. time to resolve</span><span class="metric-icon violet">◷</span></div><div class="metric-value">2.4 <small>hrs</small></div><div class="metric-foot">↓ 32% from last month</div></article>
+      </section>
+      <section class="content-grid dashboard-part">
+        <div class="inbox-panel panel">
+          <div class="panel-head"><div><h2>Requests <span class="count-chip">12</span></h2><p>AI is triaging and investigating new issues</p></div><button class="subtle-btn" id="filterBtn">☷ <span>Filter</span></button></div>
+          <div class="filter-tabs"><button class="filter-tab selected" data-filter="all">All <span>12</span></button><button class="filter-tab" data-filter="needs">Needs attention <span>3</span></button><button class="filter-tab" data-filter="resolved">Resolved <span>8</span></button></div>
+          <div class="table-head"><span>REQUEST</span><span>TYPE</span><span>STATUS</span><span>UPDATED</span></div>
+          <div class="case-list" id="caseList"></div>
+          <div class="list-footer"><span>Showing <b>5</b> of 12 requests</span><button class="text-button" id="loadMore">View all requests <span>→</span></button></div>
+        </div>
+        <aside class="right-column">
+          <section class="panel activity-panel"><div class="panel-head compact"><div><h2>AI activity</h2><p>What Resolve is working on</p></div><button class="more-btn">···</button></div><div class="activity-list" id="activityList"></div><button class="activity-link" id="activityLink">View activity log <span>→</span></button></section>
+          <section class="panel demo-panel"><div class="demo-header"><span class="demo-spark">✳</span><span class="demo-label">DEMO WORKSPACE</span><span class="demo-tag">5 SCENARIOS</span></div><h3>See Resolve in action</h3><p>Explore the assignment scenarios with realistic product and engineering workflows.</p><div class="scenario-list" id="scenarioList"></div></section>
+        </aside>
+      </section>
+      <footer class="page-footer dashboard-part"><span>Resolve AI <span class="muted">·</span> Product &amp; Engineering Agent</span><span>Built for thoughtful decisions <span class="footer-spark">✳</span></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div id="authGate" style="position:fixed;inset:0;z-index:1000;background:#f6f7f9;display:grid;place-items:center;padding:20px"><form id="authForm" style="background:white;padding:28px;border:1px solid #e3e7ee;border-radius:14px;width:min(420px,100%);box-shadow:0 12px 40px #1826401a"><h1 style="font-size:24px;margin:0 0 8px">Sign in to Resolve</h1><p style="color:#718096;margin:0 0 18px">Use a demo role or register a requester account.</p><label>Email<br><input id="authEmail" type="email" required autocomplete="username" style="width:100%;padding:11px;margin:6px 0 14px"></label><label>Password<br><input id="authPassword" type="password" required minlength="12" autocomplete="current-password" style="width:100%;padding:11px;margin:6px 0 14px"></label><p id="authError" role="alert" style="color:#b42318"></p><button id="authSubmit" class="primary-btn" style="width:100%">Sign in</button><button id="registerBtn" type="button" class="subtle-btn" style="width:100%;margin-top:8px">Create requester account</button><p style="font-size:12px;color:#718096;margin:16px 0 0">Demo password: Demo-Resolve-2026!<br>requester@resolve.local · product@resolve.local · engineering@resolve.local · compliance@resolve.local</p></form></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseTitle"><div class="modal-top"><div><div class="modal-kicker" id="modalKicker">AI CASE ROOM</div><h2 id="caseTitle">Request investigation</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></section></div>
+  <script src="/agent.js"></script><script src="/knowledge.js"></script><script src="/eval/suite.js"></script><script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "resolve-ai-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous product and engineering agent sandbox",
+  "scripts": {
+    "start": "node server.js",
+    "eval": "node eval/run.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
